@@ -187,4 +187,5 @@ F4:79:47:27:E4:54:16:D8:7C:48:71:38:29:2B:70:9F:11:D1:CD:7D:AB:55:84:D8:C6:85:7D
 
 - Flutter 3.50.3
 - Android Play release 构建
-- APK 由本仓库的 [GitHub Release](https://github.com/Enoogo/aves/releases/tag/v1.15.14-pixel-nearest) 提供
+- APK 由本仓库的 [GitHub Release](https://github.com/Enoogo/aves/releases/tag/v1.15.14-pixel-nearest-enoogo) 提供
+- 应用 ID 为 `com.enoogo.aves`，Release 提供 `arm64-v8a`、`armeabi-v7a` 和 `x86_64` 分包
