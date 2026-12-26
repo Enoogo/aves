@@ -11,6 +11,14 @@ plugins {
 
 val packageName = "com.enoogo.aves"
 
+// The Izzy variant has no Firebase resources. A Play dependency graph prevents
+// the background media scanner from finishing its initialization.
+if (gradle.startParameter.taskNames.any { it.contains("izzy", ignoreCase = true) }) {
+    check(rootProject.findProject(":firebase_crashlytics") == null) {
+        "Izzy requires the console reporter. Run scripts/apply_flavor_izzy.sh before building."
+    }
+}
+
 // Keys
 
 val keystoreProperties = Properties()

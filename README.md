@@ -1,3 +1,7 @@
+> **Enoogo 像素放大版 · [下载 APK](https://github.com/Enoogo/aves/releases/latest)**
+>
+> 已安装 `com.enoogo.aves` 的用户可直接覆盖更新，无需卸载或清除数据。大多数安卓手机选择 `arm64-v8a`。下方商店链接指向上游原版。
+
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/deckerst/aves/develop/aves_logo.svg" alt='Aves logo' width="200" />
@@ -183,9 +187,23 @@ F4:79:47:27:E4:54:16:D8:7C:48:71:38:29:2B:70:9F:11:D1:CD:7D:AB:55:84:D8:C6:85:7D
 
 </div>
 
-### 构建信息
+### 扫描修复与安装
 
-- Flutter 3.50.3
-- Android Play release 构建
-- APK 由本仓库的 [GitHub Release](https://github.com/Enoogo/aves/releases/tag/v1.15.14-pixel-nearest-enoogo) 提供
-- 应用 ID 为 `com.enoogo.aves`，Release 提供 `arm64-v8a`、`armeabi-v7a` 和 `x86_64` 分包
+[1.15.14-enoogo.2](https://github.com/Enoogo/aves/releases/tag/1.15.14-enoogo.2) 修复了上一版后台任务一直显示 **Scanning media** 的问题。旧包混用了 Play 的错误报告组件和 Izzy 的 Android 配置，导致扫描服务初始化失败。修复版采用 Izzy 的本地日志组件。
+
+每台设备只需安装一个 APK。应用 ID 为 `com.enoogo.aves`，可与原版共存。为支持覆盖更新，沿用上一版的本地调试签名。上文的证书指纹属于上游原版。
+
+| 设备 | APK 架构 |
+| --- | --- |
+| 大多数安卓手机和平板 | `arm64-v8a` |
+| 32 位 ARM 设备 | `armeabi-v7a` |
+| x86-64 安卓设备和模拟器 | `x86_64` |
+
+### 构建本仓库的 Izzy 分包
+
+使用项目指定的 Flutter 3.50.3。先按 [签名配置模板](android/key_template.properties) 在本地准备自己的签名，再从仓库根目录运行以下命令。第一步会把 Izzy 的依赖清单和锁文件复制到根目录。
+
+```bash
+scripts/apply_flavor_izzy.sh
+./flutterw build apk --release --flavor izzy -t lib/main_izzy.dart --split-per-abi --no-pub
+```
